@@ -1,0 +1,46 @@
+<?php
+require_once('FxDataModel.php');
+
+$inputTotal = isset($_POST['inputTotal']) ? $_POST['inputTotal'] : '';
+$fxConversion = '';
+
+if (is_numeric($inputTotal)) {
+    $inputAmount = $inputTotal;
+    $in = isset($_POST['inputCurrency']) ? $_POST['inputCurrency'] : '';
+    $out = isset($_POST['outputCurrency']) ? $_POST['outputCurrency'] : '';
+    $fxConversion = $inputAmount * FxDataModel::getFxRate($in, $out);
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Money Banks F/X Calculator</title>
+</head>
+<body>
+    <h1 align="center">Money Banks F/X Calculator</h1>
+    <hr/><br/>
+    <form name="fxCalc" action="fxCalc.php" method="post">
+        <center>
+              <label for="inputCurrency">Input Currency:</label>
+            <select name="inputCurrency">
+                <?php foreach (FxDataModel::getFxCurrencies() as $code): ?>
+                    <option value="<?php echo $code ?>"><?php echo $code ?></option>
+                <?php endforeach; ?>
+            </select>
+           
+            <input type="text" name="inputTotal" value="<?php echo $inputTotal ?>" />
+             <label for="outputCurrency">Output Currency:</label>
+            <select name="outputCurrency">
+                <?php foreach (FxDataModel::getFxCurrencies() as $code): ?>
+                    <option value="<?php echo $code ?>"><?php echo $code ?></option>
+                <?php endforeach; ?>
+            </select>
+            <input type="text" name="outputTotal" disabled="disabled" value="<?php echo $fxConversion ?>"/>
+            <br/><br/>
+            <input type="submit" value="Convert"/>
+            <input type="reset" value="Reset" onclick="resetForm()" />
+        </center>
+    </form>
+</body>
+</html>
+
